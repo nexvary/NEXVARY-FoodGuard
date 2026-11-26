@@ -1,44 +1,30 @@
-# NEXVARY FoodGuard
+# NEXVARY FoodGuard | فود جارد
 
-Android-first, multilingual and privacy-focused food freshness and visible-spoilage guide with local image assistance.
+**دليل للأغذية على Android يساعدك على التعرّف على علامات التلف الظاهرة ومراجعة إرشادات التخزين.** ابحث عن الصنف، راجع ما تلاحظه، واستعن بصورة من الكاميرا أو المعرض. يعمل تقييم جودة الصورة على جهازك دون رفعها.
 
-## Current milestone
+## لقطات من التطبيق
 
-**Stage 550 — `0.5.0-stage550` + rapid catalog expansion**
+| الشاشة الرئيسية | دليل الأغذية | التحقق اليدوي |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home-ar.png" width="220" alt="الشاشة الرئيسية العربية لتطبيق فود جارد"> | <img src="docs/screenshots/catalog-ar.png" width="220" alt="دليل الأغذية مع البحث والتصفية"> | <img src="docs/screenshots/scanner-ar.png" width="220" alt="شاشة الصورة وقائمة التحقق اليدوي"> |
 
-Stage 550 extends the Stage-200 foundation with structured safety reason codes, local assessment history, risk-tier catalog filtering, a rebuilt navigation shell, plain-text result sharing, multilingual History UX, additional tests and release documentation. The rapid expansion increases the working catalog to 220 foods and starts the bundled healthy/spoilage reference-image metadata layer.
+التُقطت الصور أثناء تشغيل الإصدار التجريبي **0.7.0-rc2** على محاكي Android. [سجل التحقق على GitHub Actions](https://github.com/nexvary/NEXVARY-FoodGuard/actions/runs/44728076411)
 
-See [`docs/STAGE_550.md`](docs/STAGE_550.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/PRIVACY.md`](docs/PRIVACY.md) and [`docs/DATASET_READINESS.md`](docs/DATASET_READINESS.md).
+## ماذا يمكنك أن تفعل؟
 
-## Implemented
+- **ابحث في دليل يضم 220 صنفًا عبر 10 فئات.** تصفّح الفواكه والخضروات واللحوم ومنتجات الألبان وغيرها، واطّلع على العلامات الظاهرة وإرشادات التخزين لكل صنف.
+- **راجع ملاحظاتك خطوة بخطوة.** اختر صورة واستخدم قائمة التحقق لتسجيل ما لاحظته عن حالة الطعام والعبوة وظروف التخزين.
+- **ارجع إلى تقييماتك السابقة.** يُحفظ السجل على الجهاز ويمكنك مسحه أو مشاركة ملخص نصي عبر Android. لا يرفق التطبيق الصورة الأصلية بالملخص.
+- **استخدم التطبيق بلغتك.** يدعم العربية باتجاه من اليمين إلى اليسار، والإنجليزية والتركية والفرنسية والإسبانية والألمانية والإيطالية.
 
-- Kotlin + Jetpack Compose + Material 3.
-- Premium deep-navy/gunmetal visual system upgraded with royal gold, electric cyan/blue/green and glowing silver accents.
-- Light, dark and system appearance modes.
-- Arabic RTL plus English, Turkish, French, Spanish, German and Italian resources.
-- 220 catalog foods across 10 categories, including Egyptian mango varieties, regional produce, meat, poultry, seafood, dairy, bakery, prepared foods, drinks and packaged foods.
-- The newest 100 foods include healthy and visible-spoilage reference-image slots ready for bundled local assets.
-- More item-specific spoilage guidance for citrus, berries, coconut, leafy produce, dairy, baked foods, prepared foods, drinks and packaged foods.
-- Searchable catalog with category and risk-tier filters.
-- Food detail screens with normal signs, spoilage signs and storage guidance.
-- Camera and gallery image selection through Android system contracts.
-- Local image-quality analysis for luminance, saturation and dark-area ratio.
-- Manual checklist for mold, slime, odor, package condition and storage history.
-- Structured safety reason codes with red-flag and uncertainty counts.
-- Local-only assessment history capped at 100 records; food images are not copied into history.
-- Plain-text result sharing through the Android chooser.
-- Practical safety handbook and About page with NEXVARY links.
-- Unit tests, strict Android lint and debug APK CI assembly.
+> فود جارد أداة توعوية. يقيّم التطبيق جودة الصورة ويساعدك على مراجعة ملاحظاتك. لا تستطيع الصورة إثبات أن الطعام آمن للأكل.
 
-## Important safety boundary
+## عن المشروع
 
-FoodGuard is decision support and education, not a laboratory test. Some foodborne hazards cannot be seen, smelled or tasted. The app must not tell users that food is "100% safe" because a photo looks normal.
+طُوّر التطبيق بـ Kotlin وJetpack Compose وMaterial 3، ويدعم Android 8.0 ‏(API 26) فأحدث. إصدار المستودع الحالي **0.7.0-rc2**، والكود منشور بترخيص [Apache 2.0](LICENSE). [بنية التطبيق](docs/ARCHITECTURE.md) · [الخصوصية](docs/PRIVACY.md) · [جاهزية بيانات الصور](docs/DATASET_READINESS.md)
 
-Current visual analysis assesses **photo quality** and supports visual comparison. A trained spoilage model is intentionally not represented as complete until per-food datasets, validation, calibration and false-negative analysis are available.
-
-## Privacy boundary
-
-Stage 550 remains local-first. The Android manifest does not request Internet access, app backup is disabled and cleartext traffic is disabled. Assessment history is app-private and can be cleared by the user. Sharing exports only a text summary chosen by the user; FoodGuard does not attach the source food photo.
+<details>
+<summary>تعليمات البناء والاختبار</summary>
 
 ## Build stack
 
@@ -65,12 +51,10 @@ The APK is produced at:
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## CI
+تتوفر نتائج الاختبارات وملفات البناء في [GitHub Actions](https://github.com/nexvary/NEXVARY-FoodGuard/actions).
 
-Every push to `main` and pull request targeting `main` runs unit tests, Android lint and debug assembly. The debug APK is uploaded as `NEXVARY-FoodGuard-stage550-debug` when the build reaches the artifact step successfully.
+</details>
 
-**Do not call the build verified until GitHub Actions is green.**
+## تابع NEXVARY
 
-## Public repository note
-
-Do not commit signing keys, API keys, private datasets, unreleased training images, personal user photos or licensed assets that cannot be redistributed.
+[فيسبوك](https://www.facebook.com/share/14p9krEn5ij/) · [تويتر / X](https://x.com/Nexvary) · [الموقع الرسمي](https://nexvary.com/)
